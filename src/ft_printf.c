@@ -6,7 +6,7 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/10/17 14:28:36 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/11/19 15:09:55 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/02 02:29:12 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ int	print_conversion(const char *str, va_list args)
 	int		ret;
 
 	print = NULL;
-	ret = 0;
+	ret = -1;
 	if (*str == 'c')
 		print = convert_char(args);
 	else if (*str == 's')
@@ -77,7 +77,7 @@ int	print_conversion(const char *str, va_list args)
 		print =	convert_int(args);
 	else if (*str == '%')
 		print =	convert_percent();
-	if (print && *print)
+	if (print)
 		ret = write_arg(print);
 	free(print);
 	return (ret);
