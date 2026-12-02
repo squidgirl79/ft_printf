@@ -6,30 +6,32 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/02 01:59:48 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/02 02:28:57 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/02 17:43:22 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf.h"
+#include <ft_printf.h>
 
-static int	num_len(int n);
+static int	num_len(int n, int base);
 
-char	*itoa_base(int nbr, char *base_str)
+char	*itoa_base(size_t nbr, char *base_str)
 {
 	int const	base = ft_strlen(base_str);
-	char *const	ret = malloc(num_len(nbr, base));
+	char		*ret;
 	int			i;
 
+	i = num_len(nbr, base);
+	ret = malloc(i);
 	if (!ret)
 		return (NULL);
-	if (n < 0)
+	if (nbr < 0)
 		ret[0] = '-';
-	i = 0;
-	while (n / base && ++i)
+	while (nbr / base)
 	{
-		ret[i] = 
-		n /= base;
+		ret[--i] = base_str[nbr % base];
+		nbr /= base;
 	}
+	ret[--i] = base_str[nbr % base];
 	return (ret);
 }
 

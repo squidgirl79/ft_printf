@@ -1,6 +1,6 @@
 NAME=libftprintf.a
 
-CFLAGS=-Wall -Wextra -Werror
+CFLAGS=-Wall -Wextra -Werror -I .
 
 all: $(NAME)
 

@@ -6,16 +6,14 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/10/17 14:28:36 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/02 02:29:12 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/02 17:57:41 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <ft_printf.h>
 #include <stdarg.h>
 #include <unistd.h>
 #include <stdlib.h>
-
-#include "ft_printf.h"
-#include "libft/libft.h"
 
 char	*convert_char(va_list arg);
 char	*convert_str(va_list arg);
@@ -74,7 +72,7 @@ int	print_conversion(const char *str, va_list args)
 	else if (*str == 'i')
 		print =	convert_int(args);
 	else if (*str == 'p')
-		print =	convert_int(args);
+		print =	convert_ptr(args);
 	else if (*str == '%')
 		print =	convert_percent();
 	if (print)
@@ -101,7 +99,7 @@ char	*convert_str(va_list arg)
 {
 	char	*ret;
 
-	ret = ft_strdup(va_arg(arg, char *));
+	// ret = ft_strdup(va_arg(arg, char *));
 	if (!ret)
 		return (NULL);
 	return (ret);
@@ -111,7 +109,7 @@ char	*convert_int(va_list arg)
 {
 	char	*ret;
 
-	ret = ft_itoa(va_arg(arg, int));
+	ret = itoa_base(va_arg(arg, int), "0123456789");
 	if (!ret)
 		return (NULL);
 	return (ret);
@@ -121,7 +119,7 @@ char	*convert_ptr(va_list arg)
 {
 	char	*ret;
 
-	ret = ft_itoa(va_arg(arg, void *));
+	ret = itoa_base(va_arg(arg, unsigned long long), "0123456789abcdef");
 	if (!ret)
 		return (NULL);
 	return (ret);
