@@ -6,11 +6,11 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/04 18:34:18 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/04 18:34:46 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 15:53:12 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf.h>
+#include "../../include/ft_printf_conversions.h"
 
 char	*convert_percent(void)
 {

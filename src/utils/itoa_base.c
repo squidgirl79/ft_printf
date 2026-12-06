@@ -6,11 +6,11 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/02 01:59:48 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 00:56:04 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 17:28:41 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf_utils.h>
+#include "../../include/ft_printf_utils.h"
 
 static int	num_len(ssize_t n, int base);
 
@@ -25,7 +25,10 @@ char	*itoa_base(ssize_t nbr, char *base_str)
 	if (!ret)
 		return (NULL);
 	if (nbr < 0)
+	{
 		ret[0] = '-';
+		nbr *= -1;
+	}
 	ret[i--] = '\0';
 	while (nbr / base)
 	{

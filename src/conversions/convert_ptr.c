@@ -6,17 +6,20 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/04 18:35:48 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 01:41:23 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 18:00:58 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf.h>
+#include "../../include/ft_printf_conversions.h"
 
 char	*convert_ptr(va_list arg)
 {
-	char	*ret;
+	size_t const	ptr = va_arg(arg, size_t);
+	char			*ret;
 
-	ret = itoa_base_unsigned(va_arg(arg, size_t), "0123456789abcdef");
+	if (!ptr)
+		return (ft_strdup("(nil)"));
+	ret = itoa_base_unsigned(ptr, "0123456789abcdef", 1);
 	if (!ret)
 		return (NULL);
 	return (ret);

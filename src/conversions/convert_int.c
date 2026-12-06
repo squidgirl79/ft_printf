@@ -6,11 +6,11 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/04 18:32:59 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 00:57:20 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 15:52:51 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf_conversions.h>
+#include "../../include/ft_printf_conversions.h"
 
 char	*convert_int(va_list arg)
 {

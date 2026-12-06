@@ -6,20 +6,23 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/04 18:50:10 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 00:56:44 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 18:35:46 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf_utils.h>
+#include "../../include/ft_printf_utils.h"
 
 char	*ft_strdup(char *str)
 {
-	char *const	ret = malloc(ft_strlen(str) + 1);
-	int			i;
+	char	*ret;
+	int		i;
 
+	if (!str)
+		return (ft_strdup("(null)"));
+	ret = malloc(ft_strlen(str) + 1);
 	i = -1;
 	while (str[++i])
 		ret[i] = str[i];
-	ret[++i] = '\0';
+	ret[i] = '\0';
 	return (ret);
 }

@@ -6,17 +6,17 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/06 01:07:11 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 01:20:05 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 18:01:39 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf.h>
+#include "../../include/ft_printf_conversions.h"
 
 char	*convert_hex(va_list arg)
 {
 	char	*ret;
 
-	ret = itoa_base(va_arg(arg, ssize_t), "0123456789abcdef");
+	ret = itoa_base_unsigned(va_arg(arg, unsigned int), "0123456789abcdef", 0);
 	if (!ret)
 		return (NULL);
 	return (ret);

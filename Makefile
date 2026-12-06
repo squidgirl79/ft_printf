@@ -1,5 +1,6 @@
 NAME=libftprintf.a
-CFLAGS=-Wall -Wextra -Werror -I . -I include/. -g
+LINTER= norminette $?
+CFLAGS=-Wall -Wextra -Werror -I .
 SRC=src/ft_printf.c \
 	src/utils/ft_strlen.c \
 	src/utils/ft_strdup.c \
@@ -31,4 +32,10 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all, clean, fclean, re
+bonus: all
+
+lint: $(SRC)
+	@$(LINTER) > /dev/null && echo "\e[32mNORM OK\e[0m" || \
+	(echo "\e[31mNORM KO\e[0m"; $(LINTER) | grep "Error")
+
+.PHONY: all, clean, fclean, re, bonus, lint

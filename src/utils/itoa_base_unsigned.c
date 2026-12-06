@@ -6,21 +6,23 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/02 01:59:48 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 02:04:18 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 17:37:41 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf_utils.h>
+#include "../../include/ft_printf_utils.h"
 
 static int	num_len(size_t n, int base);
 
-char	*itoa_base_unsigned(size_t nbr, char *base_str)
+char	*itoa_base_unsigned(size_t nbr, char *base_str, int is_ptr)
 {
 	int const	base = ft_strlen(base_str);
 	char		*ret;
 	int			i;
 
 	i = num_len(nbr, base);
+	if (is_ptr)
+		i += 2;
 	ret = malloc(i + 1);
 	if (!ret)
 		return (NULL);
@@ -31,6 +33,11 @@ char	*itoa_base_unsigned(size_t nbr, char *base_str)
 		nbr /= base;
 	}
 	ret[i] = base_str[nbr % base];
+	if (is_ptr)
+	{
+		ret[0] = '0';
+		ret[1] = 'x';
+	}
 	return (ret);
 }
 

@@ -6,7 +6,7 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/10/17 14:28:36 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 02:03:14 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 18:35:32 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,7 @@ int	ft_printf(const char *str, ...)
 	while (*str)
 	{
 		if (*str == '%')
-		{
-			if (*++str == 'p')
-				ret += write(1, "0x", 2);
-			ret += print_conversion(str, args);
-		}
+			ret += print_conversion(++str, args);
 		else
 			ret += write(1, str, 1);
 		str++;
@@ -37,8 +33,10 @@ int	ft_printf(const char *str, ...)
 	return (ret);
 }
 
-static int	write_arg(char *str)
+static int	write_arg(char *str, char c)
 {
+	if (c == 'c')
+		return (write(1, str, 1));
 	return (write(1, str, ft_strlen(str)));
 }
 
@@ -66,7 +64,7 @@ static int	print_conversion(const char *str, va_list args)
 	else if (*str == '%')
 		print = convert_percent();
 	if (print)
-		ret = write_arg(print);
+		ret = write_arg(print, *str);
 	free(print);
 	return (ret);
 }
