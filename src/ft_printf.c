@@ -6,7 +6,7 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/10/17 14:28:36 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/04 18:47:43 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/06 02:03:14 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,11 @@ int	ft_printf(const char *str, ...)
 	while (*str)
 	{
 		if (*str == '%')
-			ret += print_conversion(++str, args);
+		{
+			if (*++str == 'p')
+				ret += write(1, "0x", 2);
+			ret += print_conversion(str, args);
+		}
 		else
 			ret += write(1, str, 1);
 		str++;
@@ -47,23 +51,22 @@ static int	print_conversion(const char *str, va_list args)
 	ret = -1;
 	if (*str == 'c')
 		print = convert_char(args);
-	// else if (*str == 's')
-	// 	print =	convert_str(args);
-	else if (*str == 'i' || *str == 'd')
-		print =	convert_int(args);
+	else if (*str == 's')
+		print = convert_str(args);
 	else if (*str == 'p')
-		print =	convert_ptr(args);
+		print = convert_ptr(args);
+	else if (*str == 'd' || *str == 'i')
+		print = convert_int(args);
+	else if (*str == 'u')
+		print = convert_unsigned(args);
+	else if (*str == 'x')
+		print = convert_hex(args);
+	else if (*str == 'X')
+		print = convert_hex_upper(args);
 	else if (*str == '%')
-		print =	convert_percent();
+		print = convert_percent();
 	if (print)
-	{
-		ret = 0;
-		if (*str == 'p')
-		{
-			ret += write(1, "0x", 2);
-		}
-		ret += write_arg(print);
-	}
+		ret = write_arg(print);
 	free(print);
 	return (ret);
 }
