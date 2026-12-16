@@ -32,10 +32,8 @@ fclean: clean
 
 re: fclean all
 
-bonus: all
-
 lint: $(SRC)
 	@$(LINTER) > /dev/null && echo "\e[32mNORM OK\e[0m" || \
 	(echo "\e[31mNORM KO\e[0m"; $(LINTER) | grep "Error")
 
-.PHONY: all, clean, fclean, re, bonus, lint
+.PHONY: all, clean, fclean, re, lint

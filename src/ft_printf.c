@@ -6,11 +6,12 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/10/17 14:28:36 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 18:35:32 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/07 17:11:01 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <ft_printf.h>
+#include "../include/ft_printf_utils.h"
+#include "../include/ft_printf_conversions.h"
 
 static int	print_conversion(const char *str, va_list args);
 
@@ -21,6 +22,8 @@ int	ft_printf(const char *str, ...)
 
 	va_start(args, str);
 	ret = 0;
+	if (!str)
+		return (-1);
 	while (*str)
 	{
 		if (*str == '%')

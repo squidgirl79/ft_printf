@@ -6,14 +6,14 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/04 18:58:31 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 02:03:32 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/07 17:14:42 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_CONVERSIONS_H
 # define FT_PRINTF_CONVERSIONS_H
 
-# include <ft_printf.h>
+# include "ft_printf_utils.h"
 
 char	*convert_char(va_list arg);
 char	*convert_str(va_list arg);

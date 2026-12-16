@@ -6,14 +6,16 @@
 /*   By: embrugge <embrugge@student.codam.nl>       ,'        `.    \  /      */
 /*                                                  |  v~       \___/  |      */
 /*   Created: 2026/12/04 18:40:57 by embrugge     ~^~^~^~^~^~^~^~^~^~^~^~^~   */
-/*   Updated: 2026/12/06 18:00:09 by embrugge        ~       ~       ~        */
+/*   Updated: 2026/12/07 17:12:25 by embrugge        ~       ~       ~        */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_UTILS_H
 # define FT_PRINTF_UTILS_H
 
-# include <ft_printf.h>
+# include <stdarg.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 size_t	ft_strlen(char *str);
 char	*ft_strdup(char *str);
