@@ -27,7 +27,7 @@ Run `make` with any one of the following parameters:
 
 ### Using the function
 At the beginning of your file:
-> `#include <ft_printf.h>` 
+`#include <ft_printf.h>`
 Then compile your project with `libftprintf.a` as one of the parameters.
 
 ## Resources
