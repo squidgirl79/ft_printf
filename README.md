@@ -37,7 +37,7 @@ No AI was used in this project.
 
 The [man page](https://linux.die.net/man/3/va_arg) for va_arg provided useful explanations and examples on variatic functions.
 
-My peers at codam that helped me and provided motivation and support: 
+My peers at Codam that helped me and provided motivation and support: 
 > `vcoevert`
 
 > `cklos`
